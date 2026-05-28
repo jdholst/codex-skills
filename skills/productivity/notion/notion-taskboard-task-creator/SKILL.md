@@ -7,7 +7,7 @@ description: Create high-quality Notion task cards on a requested taskboard. Use
 
 ## Overview
 
-Create Notion task cards that match the requested board's schema and local writing style. Inspect the board first, infer reasonable task details, create the card with complete properties, detailed QA guidance, and body content, then verify the result.
+Create Notion task cards that match the requested board's schema and local writing style. Inspect the board first, infer reasonable task details, create the card with complete properties, detailed QA guidance, a Goal Mode Brief, and body content, then verify the result.
 
 ## Workflow
 
@@ -36,6 +36,7 @@ Create Notion task cards that match the requested board's schema and local writi
    - Add `# Out Of Scope`: boundaries that prevent accidental expansion.
    - Add `# Implementation Notes` or `# Suggested Approach` when helpful for a future implementer.
    - Add `# QA Guide` using the structure from the `notion-task-qa-steps` skill.
+   - Add `# Goal Mode Brief` after the QA guide so Codex or another agent can pursue the task as an outcome, not just a checklist.
    - For implementation work, include likely code surfaces, behavior to preserve, and final verification commands when known.
    - For test-only or planning-only cards, still include a QA guide that verifies the card's intent, board placement, scope boundaries, and any follow-up evidence expected.
 
@@ -47,20 +48,29 @@ Create Notion task cards that match the requested board's schema and local writi
    - Do not add product scope that was explicitly out of scope for the task.
    - Keep the checklist human-runnable in a single QA pass.
 
-6. Avoid duplicates and schema drift.
+6. Write the Goal Mode Brief.
+   - Use this exact section shape: `## Goal`, `## Success Criteria`, `## Constraints`, `## Verification`, and `## Stop Conditions`.
+   - `Goal` should be one concise outcome sentence that a goal-pursuing agent can work toward.
+   - `Success Criteria` should list observable done-state bullets, not implementation wishes.
+   - `Constraints` should name the main non-goals and scope guards from `# Out Of Scope`.
+   - `Verification` should include the required automated checks, manual QA, and final commands when known.
+   - `Stop Conditions` should say when the agent must pause for user/product input instead of inventing policy, schema, UX, persistence, or dependency decisions.
+   - Keep the brief aligned with the card content; do not introduce new scope that is not in the acceptance criteria or requested task.
+
+7. Avoid duplicates and schema drift.
    - Search the target board for the proposed title and close synonyms before creating.
    - If an obvious duplicate exists, prefer updating or summarizing the duplicate rather than creating another card; ask only when the user's intent is unclear.
    - Do not invent new select/status options unless the user explicitly asks for schema changes.
    - Do not invent `Milestone` or `Phase` options. If the right option is missing, pause and surface the schema mismatch instead of silently creating a new taxonomy.
    - Do not create at the workspace root when the user named a taskboard.
 
-7. Create and verify.
+8. Create and verify.
    - Use the data source ID or URL as the parent for database pages.
    - Include the title property using the fetched title property name.
    - Fetch the created page afterward.
    - Confirm any exposed `Milestone` or `Phase` property is populated with the intended existing option.
-   - Confirm the page landed on the requested board and contains a `QA Guide`.
-   - Summarize the title, status, milestone or phase, type, URL, and QA areas added.
+   - Confirm the page landed on the requested board and contains both a `QA Guide` and a `Goal Mode Brief`.
+   - Summarize the title, status, milestone or phase, type, URL, QA areas added, and Goal Mode Brief scope.
 
 ## Generic Task Style
 
@@ -71,6 +81,7 @@ Read [references/task-card-style.md](references/task-card-style.md) when the tar
 - The card can be picked up by another agent without rereading the whole conversation.
 - The card has a crisp deliverable, dependencies, acceptance criteria, scope boundaries, and validation expectations.
 - The card includes a practical `QA Guide` with automated checks, manual QA, regression checks, and caveats.
+- The card includes a `Goal Mode Brief` with goal, success criteria, constraints, verification, and stop conditions.
 - The card fits the board's existing property vocabulary instead of introducing new taxonomy.
 - The body is specific enough to act on but not a full implementation plan unless requested.
 - The final response includes the created page link and any assumptions made.
