@@ -33,8 +33,8 @@ If you want to keep up with changes to these skills, and any new ones I create, 
    ```
 
 2. In Codex, invoke `$setup-matt-pocock-skills` once per repo. It will:
-   - Ask you which issue tracker you want to use (GitHub, GitLab, or local files)
-   - Ask you what labels you apply to issues when you triage them (`$triage` uses labels)
+   - Ask you which issue tracker you want to use (GitHub, Linear, or local files)
+   - Ask you what labels you apply to tickets when you triage them (`$triage` uses labels)
    - Ask you where you want to save any docs we create
 
 3. Bam - you're ready to go.
