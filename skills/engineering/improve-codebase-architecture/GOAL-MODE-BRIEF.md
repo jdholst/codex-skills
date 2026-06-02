@@ -1,6 +1,8 @@
 # Goal Mode Brief
 
-Every architecture review HTML report must include a **Goal Mode Brief** section near the top of the report, after the header and before the candidate cards. The section gives Codex Pursue goal mode a self-contained execution workflow derived from the same candidates rendered in the report.
+Every architecture review HTML report must include a **Goal Mode Brief** section near the top of the report, after the header and before the candidate cards. This section is not optional. It gives Codex Pursue goal mode a self-contained execution workflow derived from the same candidates rendered in the report.
+
+Render the brief as a loud, bordered report section, visually stronger than a normal note or callout. It should be easy to spot before the candidate cards and should read like an execution contract.
 
 The brief must be generated from the actual opportunities in the report, preserve the exact ordering of opportunities as presented in the report, and list `Strong`, `Worth exploring`, and `Speculative` items separately.
 
@@ -16,10 +18,10 @@ If a group is empty, still render the heading and write `None.` so the workflow 
 
 ## Required HTML placement
 
-Insert this section before `<section id="candidates">`:
+Insert this section before `<section id="candidates">`. Include visible border styling on the section or its immediate wrapper:
 
 ```html
-<section id="goal-mode-brief">
+<section id="goal-mode-brief" class="rounded-xl border-2 border-slate-900 bg-white p-6 shadow-sm">
   <p>Goal Mode Brief</p>
   <h2>Pursue goal: implement Strong opportunities, then explore the next ones</h2>
   <!-- generated from the actual opportunities in the report -->

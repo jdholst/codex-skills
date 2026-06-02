@@ -65,7 +65,9 @@ End the report with a **Top recommendation** section: which candidate you'd tack
 
 **ADR conflicts**: if a candidate contradicts an existing ADR, only surface it when the friction is real enough to warrant revisiting the ADR. Mark it clearly in the card (e.g. a warning callout: _"contradicts ADR-0007 — but worth reopening because…"_). Don't list every theoretical refactor an ADR forbids.
 
-See [HTML-REPORT.md](HTML-REPORT.md) for the full HTML scaffold, diagram patterns, and styling guidance. Every report must also include the Pursue goal-mode section described in [GOAL-MODE-BRIEF.md](GOAL-MODE-BRIEF.md).
+**Required report section:** every HTML report must include a visible **Goal Mode Brief** before the candidate cards. This is not a note, appendix, or optional summary; it is the execution section a Pursue goal-mode agent will read first. Generate it from the actual candidate list, then render the candidate cards. Do not write or open the report until this section is present. Use [GOAL-MODE-BRIEF.md](GOAL-MODE-BRIEF.md) for the required structure.
+
+See [HTML-REPORT.md](HTML-REPORT.md) for the full HTML scaffold, diagram patterns, and styling guidance.
 
 Do NOT propose interfaces yet. After the file is written, ask the user: "Which of these would you like to explore?"
 

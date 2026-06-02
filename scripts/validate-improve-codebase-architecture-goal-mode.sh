@@ -20,9 +20,14 @@ contains() {
 [ -f "$BRIEF" ] || fail "missing Goal Mode Brief addendum: $BRIEF"
 
 contains "$SKILL" "[GOAL-MODE-BRIEF.md](GOAL-MODE-BRIEF.md)"
+contains "$SKILL" "Required report section"
+contains "$SKILL" "Do not write or open the report until this section is present"
 
 contains "$BRIEF" "Goal Mode Brief"
-contains "$BRIEF" "<section id=\"goal-mode-brief\">"
+contains "$BRIEF" "not optional"
+contains "$BRIEF" "loud, bordered report section"
+contains "$BRIEF" "<section id=\"goal-mode-brief\""
+contains "$BRIEF" "border"
 contains "$BRIEF" "generated from the actual opportunities in the report"
 contains "$BRIEF" "preserve the exact ordering"
 contains "$BRIEF" "Strong"
