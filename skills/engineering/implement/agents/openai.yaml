@@ -1,0 +1,4 @@
+interface:
+  display_name: "Implement"
+  short_description: "Implement PRDs or issues with checks"
+  default_prompt: "Use $implement to implement this PRD or issue set with TDD where possible, validation, review, and a commit."

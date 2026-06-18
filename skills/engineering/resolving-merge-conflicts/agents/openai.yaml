@@ -1,0 +1,4 @@
+interface:
+  display_name: "Resolving Merge Conflicts"
+  short_description: "Resolve in-progress git conflicts"
+  default_prompt: "Use $resolving-merge-conflicts to resolve this in-progress merge or rebase, validate it, and finish cleanly."

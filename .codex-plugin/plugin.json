@@ -1,6 +1,6 @@
 {
   "name": "mattpocock-skills",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Practical engineering and productivity skills adapted for Codex.",
   "author": {
     "name": "Matt Pocock",
@@ -21,7 +21,7 @@
   "interface": {
     "displayName": "Matt Pocock Skills",
     "shortDescription": "Small, composable skills for real engineering work",
-    "longDescription": "A Codex-ready bundle of practical skills for TDD, diagnosis, triage, PRDs, issue breakdowns, architecture review, grilling sessions, and a few focused workflow tools.",
+    "longDescription": "A Codex-ready bundle of practical skills for TDD, bug diagnosis, triage, PRDs, issue breakdowns, implementation flows, architecture review, domain modeling, teaching, Notion workflows, and focused productivity tools.",
     "developerName": "Matt Pocock",
     "category": "Coding",
     "capabilities": [
@@ -31,7 +31,7 @@
     "websiteURL": "https://www.aihero.dev/",
     "defaultPrompt": [
       "Use $tdd to build this change test-first",
-      "Use $diagnose to debug this failure",
+      "Use $diagnosing-bugs to debug this failure",
       "Use $grill-with-docs to stress-test this plan"
     ],
     "brandColor": "#111827",

@@ -8,5 +8,5 @@ if [ "${1:-}" = "--all" ]; then
   find skills -name SKILL.md -not -path '*/node_modules/*' | sort
 else
   find skills/engineering skills/productivity skills/misc \
-    -mindepth 2 -maxdepth 2 -name SKILL.md | sort
+    -mindepth 2 -name SKILL.md | sort
 fi

@@ -16,4 +16,6 @@ The Codex plugin manifest points at `.agents/skills/`, which contains symlinks t
 
 Each skill entry in the top-level `README.md` must link the skill name to its `SKILL.md`.
 
-Each bucket folder has a `README.md` that lists every skill in the bucket with a one-line description, with the skill name linked to its `SKILL.md`.
+Each bucket folder has a `README.md` that lists every skill in the bucket with a one-line description, with the skill name linked to its `SKILL.md`. Bucket `README.md`s and the top-level `README.md` group entries into **User-invoked** and **Model-invoked**.
+
+Every `SKILL.md` is either user-invoked (intended to be reached explicitly by the human) or model-invoked (model- or user-reachable). In this Codex fork, that split is represented by README/plugin discovery and description style rather than Claude-only frontmatter. For the full definitions, description conventions, and dependency rules, see [docs/invocation.md](./docs/invocation.md).

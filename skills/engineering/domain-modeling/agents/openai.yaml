@@ -1,0 +1,4 @@
+interface:
+  display_name: "Domain Modeling"
+  short_description: "Sharpen domain terms and decisions"
+  default_prompt: "Use $domain-modeling to clarify domain language, update CONTEXT.md, and record ADRs when needed."

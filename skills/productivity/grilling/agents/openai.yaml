@@ -1,0 +1,4 @@
+interface:
+  display_name: "Grilling"
+  short_description: "Relentlessly clarify a plan"
+  default_prompt: "Use $grilling to interview me one question at a time until the plan is clear."

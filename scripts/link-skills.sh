@@ -37,6 +37,24 @@ for DEST in "${DESTS[@]}"; do
   fi
 
   mkdir -p "$DEST"
+  DEST_RESOLVED="$(cd "$DEST" && pwd)"
+
+  find "$DEST" -mindepth 1 -maxdepth 1 -type l -print0 |
+  while IFS= read -r -d '' target; do
+    resolved="$(readlink -f "$target" || true)"
+    case "$resolved" in
+      "$REPO/skills/engineering"/*|"$REPO/skills/productivity"/*|"$REPO/skills/misc"/*)
+        if [ ! -f "$resolved/SKILL.md" ]; then
+          rm "$target"
+          echo "removed stale $(basename "$target")"
+        fi
+        ;;
+      "$REPO/skills"/*)
+        rm "$target"
+        echo "removed unpromoted $(basename "$target")"
+        ;;
+    esac
+  done
 
   for bucket in "${PROMOTED_BUCKETS[@]}"; do
     find "$bucket" -mindepth 2 -name SKILL.md -print0
@@ -45,13 +63,18 @@ for DEST in "${DESTS[@]}"; do
     src="$(dirname "$skill_md")"
     name="$(basename "$src")"
     target="$DEST/$name"
+    link_src="$src"
+
+    if [ "$DEST_RESOLVED" = "$REPO/.agents/skills" ]; then
+      link_src="../../${src#"$REPO/"}"
+    fi
 
     if [ -e "$target" ] && [ ! -L "$target" ]; then
       echo "skipped $name: $target exists and is not a symlink" >&2
       continue
     fi
 
-    ln -sfn "$src" "$target"
+    ln -sfn "$link_src" "$target"
     echo "linked $name -> $src"
   done
 done
