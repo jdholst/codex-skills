@@ -1,4 +1,5 @@
 interface:
   display_name: "Setup Matt Pocock Skills"
-  short_description: "Configure repo docs for the skill workflow"
-  default_prompt: "Use $setup-matt-pocock-skills to configure this repo's issue tracker and agent docs."
+  short_description: "Configure a repo for the skills"
+policy:
+  allow_implicit_invocation: false

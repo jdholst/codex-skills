@@ -1,4 +1,3 @@
 interface:
   display_name: "Diagnosing Bugs"
-  short_description: "Debug hard failures with a disciplined loop"
-  default_prompt: "Use $diagnosing-bugs to reproduce, minimize, instrument, fix, and regression-test this failure."
+  short_description: "Diagnose hard bugs and regressions"

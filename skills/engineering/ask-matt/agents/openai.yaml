@@ -1,4 +1,5 @@
 interface:
   display_name: "Ask Matt"
-  short_description: "Choose the right skill or flow"
-  default_prompt: "Use $ask-matt to choose the right Matt Pocock skill or workflow for this situation."
+  short_description: "Find the right skill or workflow"
+policy:
+  allow_implicit_invocation: false

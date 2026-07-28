@@ -1,4 +1,5 @@
 interface:
   display_name: "Writing Great Skills"
-  short_description: "Improve skill clarity and predictability"
-  default_prompt: "Use $writing-great-skills to critique and improve this skill's structure, invocation, and wording."
+  short_description: "Principles for predictable skills"
+policy:
+  allow_implicit_invocation: false

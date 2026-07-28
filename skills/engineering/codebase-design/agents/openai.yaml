@@ -1,4 +1,3 @@
 interface:
   display_name: "Codebase Design"
-  short_description: "Apply deep-module design vocabulary"
-  default_prompt: "Use $codebase-design to reason about module depth, interfaces, seams, adapters, leverage, and locality."
+  short_description: "Vocabulary for deep-module design"
