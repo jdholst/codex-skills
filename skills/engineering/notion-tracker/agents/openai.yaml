@@ -1,0 +1,4 @@
+interface:
+  display_name: "Notion Tracker"
+  short_description: "Operate Notion specs, boards, and task lifecycles"
+  default_prompt: "Use $notion-tracker to manage this project work in its configured Notion workspace."

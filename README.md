@@ -75,8 +75,9 @@ It writes the skills into your repo as ordinary files you own and can edit. Noth
 
 In your agent, run it once per repo. It will:
 
-- Ask you which issue tracker you want to use (GitHub, Linear, or local files)
-- Ask you what labels you apply to tickets when you triage them (`/triage` uses labels)
+- Ask you which issue tracker you want to use (Notion, GitHub, Linear, or local files)
+- For Notion, resolve your project hierarchy, shared Project Work board, active milestone board, and research destination
+- Ask you what triage states and categories you apply to tickets (`/triage` keeps these separate from implementation status)
 - Ask you where you want to save any docs we create
 
 ### 3. Bam - you're ready to go.
@@ -198,7 +199,8 @@ Skills I use daily for code work.
 - **[setup-matt-pocock-skills](./skills/engineering/setup-matt-pocock-skills/SKILL.md)** — Configure this repo for the engineering skills (issue tracker, triage labels, domain doc layout). Run once per repo before using the other engineering skills.
 - **[to-spec](./skills/engineering/to-spec/SKILL.md)** — Turn the current conversation into a spec and publish it to the issue tracker. No interview — just synthesizes what you've already discussed.
 - **[to-tickets](./skills/engineering/to-tickets/SKILL.md)** — Break any plan, spec, or conversation into a set of tracer-bullet tickets, each declaring its blocking edges — written as text in a local file, or as native blocking links on a real tracker.
-- **[implement](./skills/engineering/implement/SKILL.md)** — Build the work described by a spec or set of tickets, driving `/tdd` at pre-agreed seams and closing out with `/code-review` before committing.
+- **[implement](./skills/engineering/implement/SKILL.md)** — Claim a frontier card, open or update its draft PR, build it with `/tdd`, record evidence, and stop at `In QA` for human approval.
+- **[milestone-closeout](./skills/engineering/milestone-closeout/SKILL.md)** — Audit a completed milestone, run final tests/review and an architecture scan, request human PR approval, then record merge evidence and mark the milestone done.
 - **[wayfinder](./skills/engineering/wayfinder/SKILL.md)** — Plan a huge chunk of work, more than one agent session can hold, as a shared map of investigation tickets on the issue tracker — resolve them one at a time until the way to the destination is clear.
 
 **Model-invoked**
@@ -206,6 +208,7 @@ Skills I use daily for code work.
 - **[prototype](./skills/engineering/prototype/SKILL.md)** — Build a throwaway prototype to answer a design question — a runnable terminal app for state/logic questions, or several radically different UI variations toggleable from one route.
 - **[diagnosing-bugs](./skills/engineering/diagnosing-bugs/SKILL.md)** — Disciplined diagnosis loop for hard bugs and performance regressions: reproduce → minimise → hypothesise → instrument → fix → regression-test.
 - **[research](./skills/engineering/research/SKILL.md)** — Investigate a question against high-trust primary sources and capture the findings as a cited Markdown file in the repo, run as a background agent.
+- **[notion-tracker](./skills/engineering/notion-tracker/SKILL.md)** — The shared Notion boundary for project discovery, normalized boards, cards, dependency relations, lifecycle transitions, evidence, and GitHub backlinks.
 - **[tdd](./skills/engineering/tdd/SKILL.md)** — Test-driven development with a red-green-refactor loop. Builds features or fixes bugs one vertical slice at a time.
 - **[domain-modeling](./skills/engineering/domain-modeling/SKILL.md)** — Actively build and sharpen a project's domain model — challenge terms against the glossary, stress-test with edge-case scenarios, and update `CONTEXT.md` and ADRs inline.
 - **[codebase-design](./skills/engineering/codebase-design/SKILL.md)** — Shared discipline and vocabulary for designing deep modules: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface.
@@ -223,12 +226,12 @@ General workflow tools, not code-specific.
 - **[handoff](./skills/productivity/handoff/SKILL.md)** — Compact the current conversation into a handoff document so another agent can continue the work.
 - **[teach](./skills/productivity/teach/SKILL.md)** — Teach the user a new skill or concept over multiple sessions, using the current directory as a stateful teaching workspace.
 - **[writing-great-skills](./skills/productivity/writing-great-skills/SKILL.md)** — Reference for writing and editing skills well: the vocabulary and principles that make a skill predictable.
-- **[notion-research-and-document](./skills/productivity/notion/notion-research-and-document/SKILL.md)** — Research a web resource and capture the findings in Notion.
-- **[notion-research-documentation](./skills/productivity/notion/notion-research-documentation/SKILL.md)** — Research across Notion and synthesize the results into structured documentation.
-- **[notion-task-badges](./skills/productivity/notion/notion-task-badges/SKILL.md)** — Generate attractive GitHub Markdown badges for Notion tasks.
-- **[notion-task-qa-steps](./skills/productivity/notion/notion-task-qa-steps/SKILL.md)** — Create or update a manual QA guide on a Notion task.
-- **[notion-taskboard-creator](./skills/productivity/notion/notion-taskboard-creator/SKILL.md)** — Create or recreate a Notion taskboard.
-- **[notion-taskboard-task-creator](./skills/productivity/notion/notion-taskboard-task-creator/SKILL.md)** — Create high-quality Notion task cards.
+- **[notion-research-and-document](./skills/productivity/notion/notion-research-and-document/SKILL.md)** — Compatibility alias that routes external-source Notion research through `research`.
+- **[notion-research-documentation](./skills/productivity/notion/notion-research-documentation/SKILL.md)** — Compatibility alias that routes Notion-source synthesis through `research`.
+- **[notion-task-badges](./skills/productivity/notion/notion-task-badges/SKILL.md)** — Compatibility alias that routes task backlinks through `notion-tracker`.
+- **[notion-task-qa-steps](./skills/productivity/notion/notion-task-qa-steps/SKILL.md)** — Compatibility alias that routes QA guides and evidence through `notion-tracker`.
+- **[notion-taskboard-creator](./skills/productivity/notion/notion-taskboard-creator/SKILL.md)** — Compatibility alias that routes planned board creation through `to-tickets`.
+- **[notion-taskboard-task-creator](./skills/productivity/notion/notion-taskboard-task-creator/SKILL.md)** — Compatibility alias that routes planned cards through `to-tickets`.
 
 **Model-invoked**
 

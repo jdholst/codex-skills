@@ -1,4 +1,6 @@
 interface:
   display_name: "Notion Research and Document"
-  short_description: "Research topics and publish Notion reports"
-  default_prompt: "Use $notion-research-and-document to research a topic and publish a source-linked report in Notion."
+  short_description: "Compatibility alias for durable Notion research"
+  default_prompt: "Use $notion-research-and-document to route this research request through the unified workflow."
+policy:
+  allow_implicit_invocation: false

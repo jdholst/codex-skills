@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 This skill takes the current conversation context and codebase understanding and produces a spec (you may know this document as a PRD). Do NOT interview the user — just synthesize what you already know.
 
-The issue tracker and triage label vocabulary should have been provided to you — run `/setup-matt-pocock-skills` if not.
+The issue tracker and triage label vocabulary should have been provided to you — run `/setup-matt-pocock-skills` if not. When the configured tracker is Notion, use `$notion-tracker` for every read and write.
 
 ## Process
 
@@ -16,7 +16,14 @@ The issue tracker and triage label vocabulary should have been provided to you �
 
 Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
+3. Decide the delivery shape from the conversation:
+
+   - **Single-session** — one fresh implementation session can finish the feature. Publish a rich `Project Work` card containing a compact version of the spec, acceptance criteria, scope, and QA guide. Set it `ready-for-agent`; do not create a dedicated milestone board.
+   - **Multi-session** — the feature needs several fresh implementation sessions. Publish the full spec as a milestone page, then hand it to `/to-tickets` for a dedicated board.
+
+   Do not add a Sprint property. A sprint is only a human grouping of one or two milestones.
+
+4. Write the spec using the template below, then publish it to the configured tracker. Planned work needs no additional triage.
 
 <spec-template>
 

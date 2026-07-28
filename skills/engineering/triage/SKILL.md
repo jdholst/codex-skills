@@ -41,6 +41,8 @@ Every triaged issue should carry exactly one category role and one state role. I
 
 These are canonical role names — the actual label strings used in the issue tracker may differ. The mapping should have been provided to you - run `$setup-matt-pocock-skills` if not.
 
+When Notion is configured, use `$notion-tracker`. Store the canonical state role in `Triage State` and the category in `Category`; keep implementation `Status` separate as `Not Started`, `In Progress`, `In QA`, or `Completed`. Moving work to `ready-for-agent` sets `Status = Not Started` but does not bypass the later human QA gate.
+
 State transitions: an unlabeled issue normally goes to `needs-triage` first; from there it moves to `needs-info`, `ready-for-agent`, `ready-for-human`, or `wontfix`. `needs-info` returns to `needs-triage` once the reporter replies. The maintainer can override at any time — flag transitions that look unusual and ask before proceeding.
 
 ## Invocation

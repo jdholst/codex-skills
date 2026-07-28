@@ -30,8 +30,10 @@
     "./skills/engineering/to-tickets",
     "./skills/engineering/wayfinder",
     "./skills/engineering/implement",
+    "./skills/engineering/milestone-closeout",
     "./skills/engineering/prototype",
     "./skills/engineering/research",
+    "./skills/engineering/notion-tracker",
     "./skills/engineering/domain-modeling",
     "./skills/engineering/codebase-design",
     "./skills/engineering/code-review",
@@ -40,6 +42,12 @@
     "./skills/productivity/grilling",
     "./skills/productivity/handoff",
     "./skills/productivity/teach",
-    "./skills/productivity/writing-great-skills"
+    "./skills/productivity/writing-great-skills",
+    "./skills/productivity/notion/notion-research-and-document",
+    "./skills/productivity/notion/notion-research-documentation",
+    "./skills/productivity/notion/notion-task-badges",
+    "./skills/productivity/notion/notion-task-qa-steps",
+    "./skills/productivity/notion/notion-taskboard-creator",
+    "./skills/productivity/notion/notion-taskboard-task-creator"
   ]
 }

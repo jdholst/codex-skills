@@ -10,6 +10,7 @@
   "license": "MIT",
   "scripts": {
     "changeset": "changeset",
+    "test:notion-workflow": "bash scripts/validate-notion-workflow.sh",
     "version": "changeset version"
   },
   "devDependencies": {

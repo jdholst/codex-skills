@@ -1,4 +1,6 @@
 interface:
   display_name: "Notion Task Badges"
-  short_description: "Generate GitHub Markdown badges for Notion task links"
-  default_prompt: "Use $notion-task-badges to generate copy-ready Markdown badges for these Notion task links."
+  short_description: "Compatibility alias for Notion PR backlinks"
+  default_prompt: "Use $notion-task-badges to render tracker-owned Notion backlinks for this pull request."
+policy:
+  allow_implicit_invocation: false

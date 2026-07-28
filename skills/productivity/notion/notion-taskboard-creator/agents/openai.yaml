@@ -1,4 +1,6 @@
 interface:
   display_name: "Notion Taskboard Creator"
-  short_description: "Create Notion taskboards and board views"
-  default_prompt: "Use $notion-taskboard-creator to create a Notion taskboard with the right schema, status order, views, and starter tasks."
+  short_description: "Compatibility alias for normalized taskboards"
+  default_prompt: "Use $notion-taskboard-creator to route this board request through the unified ticket workflow."
+policy:
+  allow_implicit_invocation: false

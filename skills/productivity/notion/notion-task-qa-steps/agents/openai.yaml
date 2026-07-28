@@ -1,4 +1,6 @@
 interface:
   display_name: "Notion Task QA Steps"
-  short_description: "Write manual QA steps for task cards"
-  default_prompt: "Use $notion-task-qa-steps to add manual QA steps to this Notion task card."
+  short_description: "Compatibility alias for task QA evidence"
+  default_prompt: "Use $notion-task-qa-steps to route this QA guide update through the unified tracker."
+policy:
+  allow_implicit_invocation: false

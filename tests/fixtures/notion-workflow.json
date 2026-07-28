@@ -1,0 +1,285 @@
+{
+  "schema": {
+    "properties": [
+      "Task",
+      "Status",
+      "Milestone",
+      "Phase",
+      "Priority",
+      "Type",
+      "Acceptance Criteria",
+      "Dependencies",
+      "Blocked by",
+      "Blocks",
+      "Triage State",
+      "Category",
+      "Owner",
+      "Branch",
+      "Pull Request"
+    ],
+    "statusOptions": [
+      "Completed",
+      "In QA",
+      "In Progress",
+      "Not Started"
+    ],
+    "triageOptions": [
+      "needs-triage",
+      "needs-info",
+      "ready-for-agent",
+      "ready-for-human",
+      "wontfix"
+    ],
+    "categoryOptions": [
+      "bug",
+      "enhancement"
+    ]
+  },
+  "routing": [
+    {
+      "name": "small preference control",
+      "estimatedSessions": 1,
+      "route": "project-work",
+      "branchBoundary": "card",
+      "pullRequestBoundary": "card"
+    },
+    {
+      "name": "runtime adapter milestone",
+      "estimatedSessions": 4,
+      "route": "milestone",
+      "branchBoundary": "milestone",
+      "pullRequestBoundary": "milestone"
+    }
+  ],
+  "cards": [
+    {
+      "id": "foundation",
+      "title": "Define the adapter contract",
+      "status": "Completed",
+      "triageState": "ready-for-agent",
+      "blockedBy": [],
+      "dependencies": "None",
+      "humanQa": "approved"
+    },
+    {
+      "id": "host",
+      "title": "Mount the runtime host",
+      "status": "Not Started",
+      "triageState": "ready-for-agent",
+      "blockedBy": [
+        "foundation"
+      ],
+      "dependencies": "Define the adapter contract",
+      "humanQa": "pending"
+    },
+    {
+      "id": "blocked",
+      "title": "Expose the play route",
+      "status": "Not Started",
+      "triageState": "needs-info",
+      "blockedBy": [
+        "host"
+      ],
+      "dependencies": "Mount the runtime host",
+      "humanQa": "pending"
+    },
+    {
+      "id": "claimed",
+      "title": "Add runtime telemetry",
+      "status": "In Progress",
+      "triageState": "ready-for-agent",
+      "owner": "Agent",
+      "blockedBy": [
+        "foundation"
+      ],
+      "dependencies": "Define the adapter contract",
+      "humanQa": "pending"
+    },
+    {
+      "id": "qa-waiting",
+      "title": "Verify the mounted runtime",
+      "status": "In QA",
+      "triageState": "ready-for-agent",
+      "blockedBy": [
+        "foundation"
+      ],
+      "dependencies": "Define the adapter contract",
+      "humanQa": "pending"
+    },
+    {
+      "id": "needs-info",
+      "title": "Clarify runtime ownership",
+      "status": "Not Started",
+      "triageState": "needs-info",
+      "blockedBy": [
+        "foundation"
+      ],
+      "dependencies": "Define the adapter contract",
+      "humanQa": "pending"
+    }
+  ],
+  "migration": {
+    "readBeforeWrite": true,
+    "cardsBefore": [
+      {
+        "title": "Foundation",
+        "status": "Completed",
+        "contentHash": "sha256:foundation",
+        "dependencies": "None"
+      },
+      {
+        "title": "Feature",
+        "status": "In QA",
+        "contentHash": "sha256:feature",
+        "dependencies": "Foundation"
+      }
+    ],
+    "cardsAfter": [
+      {
+        "title": "Foundation",
+        "status": "Completed",
+        "contentHash": "sha256:foundation",
+        "blockedBy": [],
+        "blocks": [
+          "Feature"
+        ]
+      },
+      {
+        "title": "Feature",
+        "status": "In QA",
+        "contentHash": "sha256:feature",
+        "blockedBy": [
+          "Foundation"
+        ],
+        "blocks": []
+      }
+    ]
+  },
+  "research": [
+    {
+      "scope": "task-local",
+      "destination": "docs/research/2026-07-28-runtime-api.md",
+      "authority": "repository"
+    },
+    {
+      "scope": "durable-cross-feature",
+      "destination": "notion-research-notes",
+      "authority": "notion",
+      "mirrorRequires": [
+        "canonicalNotionUrl",
+        "syncedAt"
+      ]
+    }
+  ],
+  "qaTransitions": [
+    {
+      "from": "In QA",
+      "humanQa": "pending",
+      "requested": "Completed",
+      "allowed": false
+    },
+    {
+      "from": "In QA",
+      "humanQa": "rejected",
+      "requested": "In Progress",
+      "allowed": true
+    },
+    {
+      "from": "In QA",
+      "humanQa": "approved",
+      "requested": "Completed",
+      "allowed": true
+    }
+  ],
+  "lifecycleScenarios": [
+    {
+      "name": "Project Work card",
+      "route": "project-work",
+      "branchBoundary": "card",
+      "pullRequestBoundary": "card",
+      "events": [
+        {
+          "event": "create",
+          "status": "Not Started",
+          "triageState": "ready-for-agent"
+        },
+        {
+          "event": "claim",
+          "status": "In Progress"
+        },
+        {
+          "event": "link-draft-pr",
+          "status": "In Progress",
+          "draft": true
+        },
+        {
+          "event": "qa-ready",
+          "status": "In QA"
+        },
+        {
+          "event": "qa-rejected",
+          "status": "In Progress"
+        },
+        {
+          "event": "qa-ready",
+          "status": "In QA"
+        },
+        {
+          "event": "qa-approved",
+          "status": "Completed"
+        }
+      ],
+      "closeout": null
+    },
+    {
+      "name": "Dedicated milestone",
+      "route": "milestone",
+      "branchBoundary": "milestone",
+      "pullRequestBoundary": "milestone",
+      "events": [
+        {
+          "event": "create",
+          "status": "Not Started",
+          "triageState": "ready-for-agent"
+        },
+        {
+          "event": "claim",
+          "status": "In Progress"
+        },
+        {
+          "event": "link-draft-pr",
+          "status": "In Progress",
+          "draft": true
+        },
+        {
+          "event": "qa-ready",
+          "status": "In QA"
+        },
+        {
+          "event": "qa-rejected",
+          "status": "In Progress"
+        },
+        {
+          "event": "qa-ready",
+          "status": "In QA"
+        },
+        {
+          "event": "qa-approved",
+          "status": "Completed"
+        }
+      ],
+      "closeout": {
+        "acceptanceAudited": true,
+        "milestoneTestsPassed": true,
+        "codeReviewPassed": true,
+        "architectureScanned": true,
+        "followUpCardsCreated": 2,
+        "criticalCorrectnessRisks": 0,
+        "humanApprovedPrReady": true,
+        "merged": true,
+        "mergeCommit": "abc1234",
+        "milestoneStatus": "Done"
+      }
+    }
+  ]
+}

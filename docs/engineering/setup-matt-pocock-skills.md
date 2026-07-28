@@ -12,9 +12,9 @@ npx skills update setup-matt-pocock-skills
 
 ## What it does
 
-`setup-matt-pocock-skills` teaches one repo how the engineering skills should behave in it — where issues live, what the triage labels are called, and where the domain docs sit — and records those answers as **config** the other skills read.
+`setup-matt-pocock-skills` teaches one repo how the engineering skills should behave in it — where work and research live, what the triage states are called, and where the domain docs sit — and records those answers as **config** the other skills read.
 
-It writes config, it does not hard-code behaviour. The engineering chain assumes three files under `docs/agents/` exist; this skill is the one-time bootstrap that produces them, discovered from your actual repo (`git remote`, existing labels, existing `CONTEXT.md`) and confirmed with you rather than guessed. It is prompt-driven — explore, present what it found, confirm, then write — not a deterministic scaffold.
+It writes config, it does not hard-code behaviour. For Notion it resolves the live project hierarchy and records exact URLs and property mappings before anything writes. The engineering chain reads the resulting files under `docs/agents/`, discovered from the actual repo and tracker rather than guessed.
 
 ## When to reach for it
 
@@ -26,11 +26,12 @@ Reach for it **once per repo, before the first use of any other engineering skil
 
 It leads each with a recommended answer you can accept in a word, and skips whatever it can already infer — so most runs are a couple of quick confirmations:
 
-- **Issue tracker** — where work is tracked, so `triage`/`to-spec`/`to-tickets` know whether to call `gh`, `glab`, write markdown under `.scratch/`, or follow a workflow you describe. GitHub, GitLab, local markdown, or other. (It proposes the one that matches your `git remote`.)
-- **Triage labels** — asked only if the `triage` skill is installed, and then just: keep the default labels (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`)? Say no only if your tracker already uses other names, so `triage` applies real ones instead of creating duplicates.
+- **Issue tracker** — where work is tracked. Notion is a first-class option that resolves Project, Milestones, Research Notes, Taskboards, Project Work, and the active milestone board; GitHub, GitLab, and local markdown remain supported.
+- **Triage roles** — asked only if the `triage` skill is installed. In Notion, `Triage State` and `Category` are properties that remain independent of the four-column work `Status`.
+- **Research** — task-local notes go under `docs/research/`; durable cross-feature research goes to Notion Research Notes with a repository mirror.
 - **Domain docs** — assumed single-context (one `CONTEXT.md` + `docs/adr/` at the root), which fits almost every repo; it only raises a multi-context map when it spots monorepo signals.
 
-The output is a set of files under `docs/agents/` — `issue-tracker.md`, `domain.md`, and `triage-labels.md` when `triage` is installed — plus an `## Agent skills` block pointing to them in whichever of `CLAUDE.md` / `AGENTS.md` the repo already uses. Those files are the shared substrate the rest of the toolkit stands on.
+The output is a set of files under `docs/agents/` — `issue-tracker.md`, `research.md`, `domain.md`, and `triage-labels.md` when `triage` is installed — plus an `## Agent skills` block pointing to them in whichever of `CLAUDE.md` / `AGENTS.md` the repo already uses. Those files are the shared substrate the rest of the toolkit stands on.
 
 ## It's working if
 
