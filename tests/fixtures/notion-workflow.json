@@ -191,6 +191,12 @@
       "allowed": true
     }
   ],
+  "checklistOwnership": {
+    "acceptanceCriteria": "agent-evidence-human-approval",
+    "automatedChecks": "agent",
+    "manualQa": "human",
+    "regressionChecks": "split"
+  },
   "lifecycleScenarios": [
     {
       "name": "Project Work card",

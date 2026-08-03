@@ -92,7 +92,8 @@ The implementation loop:
 5. Use `/tdd` at the agreed seams, run focused and repository-level checks, and keep commits scoped to the card.
 6. Run `/code-review` against both repository standards and the Notion spec/card.
 7. Append commands, results, commit, branch, and pull-request evidence to the card.
-8. Move the card to `In QA` and stop.
+8. Update the card checkboxes: check completed automated checks, objectively evidenced acceptance criteria, and regression checks actually performed by the agent; leave Manual QA and human-only regression items unchecked.
+9. Move the card to `In QA` and stop.
 
 Pursue mode is selected only for a genuinely complex card whose goal is clear but whose implementation needs autonomous multi-step exploration. Ordinary cards use the standard implementation loop.
 
@@ -104,6 +105,8 @@ The human tester follows the card's QA guide on the branch or draft pull request
 
 - If QA is rejected, record the observed failure, move the card back to `In Progress`, fix it with `/implement`, and return it to `In QA`.
 - If QA is approved explicitly, record the approver and evidence, then move the card to `Completed`.
+
+The implementation handoff must reflect the checklist state. Agent-checked acceptance criteria are implementation evidence only; they do not replace the human approval gate.
 
 For a Project Work card, all card completion happens before its pull request is merged. For a milestone, all required cards must be completed before closeout begins.
 

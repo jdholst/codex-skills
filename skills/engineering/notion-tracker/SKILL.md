@@ -54,6 +54,16 @@ Every generated ticket:
 
 Use the card body shape in the workflow contract. Do not put detailed implementation plans or brittle file lists into property fields.
 
+### Checklist ownership
+
+Treat every checklist item in `Acceptance Criteria`, `Automated Checks`, `Manual QA`, and `Regression Checks` as a real work item. Do not leave completed agent work represented only in prose:
+
+- The implementer checks each automated check immediately after running it and records the command and outcome in `Implementation Evidence`.
+- The implementer checks an acceptance-criteria item when the implementation provides objective evidence for it. This is implementation evidence, not human acceptance.
+- The implementer checks a regression item when the relevant automated or otherwise reproducible verification was actually performed. Label manual regression steps for the human and leave those unchecked.
+- Manual QA items remain unchecked until a human performs the scenario and explicitly reports the result. An agent must not check a human-only item based on code inspection, passing tests, or silence.
+- Leave any unperformed or failed item unchecked and record the reason or failure in dated evidence. Re-read the card before moving it to `In QA` to ensure the boxes and evidence match the work actually performed.
+
 ## Work the frontier
 
 The frontier is every card that:

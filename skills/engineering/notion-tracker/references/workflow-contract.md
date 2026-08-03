@@ -121,6 +121,16 @@ Include this only for a genuinely complex card selected for Pursue mode.
 Append dated evidence during implementation; never pre-check it.
 ```
 
+## Checklist ownership and handoff
+
+Checklist boxes are execution records, not decoration. The implementer checks every completed item after re-reading the card before handoff:
+
+- Check `Automated Checks` after running each command and record its outcome in dated `Implementation Evidence`.
+- Check an `Acceptance Criteria` item when objective implementation evidence demonstrates it. Keep the card in `In QA`; this does not equal human approval.
+- Check a `Regression Checks` item only when its automated or reproducible verification was performed. Leave manual regression scenarios for the human.
+- Leave `Manual QA` and any other human-only item unchecked until a human performs it and reports explicit approval.
+- Leave incomplete or failed items unchecked and record the gap or failure. Never check a box merely because the code was changed or a related test passed.
+
 ## Blocking and frontier
 
 Create every card first. In a second pass:

@@ -108,6 +108,13 @@ for (const transition of fixture.qaTransitions) {
   assert.equal(canTransition(transition), transition.allowed);
 }
 
+assert.deepEqual(fixture.checklistOwnership, {
+  acceptanceCriteria: "agent-evidence-human-approval",
+  automatedChecks: "agent",
+  manualQa: "human",
+  regressionChecks: "split",
+});
+
 assert.equal(fixture.migration.readBeforeWrite, true);
 const migrationBefore = new Map(
   fixture.migration.cardsBefore.map((card) => [card.title, card]),

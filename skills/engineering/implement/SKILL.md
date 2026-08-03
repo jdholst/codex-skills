@@ -41,6 +41,16 @@ Run typechecking and focused tests regularly. Run the repository's required broa
 
 Use `/code-review` against the correct fixed point. Resolve blocking Standards and Spec findings.
 
+Before handoff, re-read the Notion card's checklist. Check off each completed checklist item and update the boxes to reflect the work actually completed:
+
+- check every `Automated Checks` item that was run successfully, with its command and result in the evidence;
+- check each objectively demonstrated `Acceptance Criteria` item, while remembering that this is not human approval;
+- check only the `Regression Checks` items that were actually verified by the agent, and leave manual regression scenarios for the human;
+- leave `Manual QA` and all other human-only items unchecked;
+- leave incomplete or failed items unchecked and record the gap or failure.
+
+Do not move work to `In QA` until the checklist and dated evidence agree. Fetch the card after updating it and report any partial or failed checklist update.
+
 Append dated evidence to the card:
 
 - delivered behavior;
