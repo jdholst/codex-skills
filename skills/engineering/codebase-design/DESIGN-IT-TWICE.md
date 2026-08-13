@@ -18,7 +18,7 @@ Show this to the user, then immediately proceed to Step 2. The user reads and th
 
 ### 2. Generate alternatives
 
-Produce 3+ radically different interfaces for the deepened module. In Codex, spawn parallel subagents only when the user or environment explicitly permits subagent work; otherwise generate the alternatives yourself and clearly separate the constraints and trade-offs for each.
+Produce 3+ radically different interfaces for the deepened module. When the user or environment explicitly permits subagent work, spawn parallel subagents so each produces one **radically different** interface. Otherwise generate the alternatives yourself and clearly separate the constraints and trade-offs for each.
 
 Use a separate technical brief for each alternative (file paths, coupling details, dependency category from [DEEPENING.md](DEEPENING.md), what sits behind the seam). The brief is independent of the user-facing problem-space explanation in Step 1. Give each alternative a different design constraint:
 
