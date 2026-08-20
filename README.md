@@ -232,7 +232,6 @@ General workflow tools, not code-specific.
 
 - **[grilling](./skills/productivity/grilling/SKILL.md)** — Interview the user relentlessly about a plan, decision, or idea until every branch of the design tree is resolved. The reusable interview primitive behind `grill-me`, `grill-with-docs`, `triage`, `wayfinder` and `improve-codebase-architecture`.
 - **[writing-for-agents](./skills/productivity/writing-for-agents/SKILL.md)** — Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.
-
 - **[notion-research-and-document](./skills/productivity/notion/notion-research-and-document/SKILL.md)** — Compatibility alias that routes external-source Notion research through `research`.
 - **[notion-research-documentation](./skills/productivity/notion/notion-research-documentation/SKILL.md)** — Compatibility alias that routes Notion-source synthesis through `research`.
 - **[notion-task-badges](./skills/productivity/notion/notion-task-badges/SKILL.md)** — Compatibility alias that routes task backlinks through `notion-tracker`.
@@ -244,6 +243,7 @@ General workflow tools, not code-specific.
 
 Tools kept around for occasional use.
 
+- **[git-guardrails-claude-code](./skills/misc/git-guardrails-claude-code/SKILL.md)** — Set up Claude Code hooks to block dangerous Git commands before they execute.
 - **[git-guardrails-codex](./skills/misc/git-guardrails-codex/SKILL.md)** — Set up Codex hooks to block dangerous Git commands before they execute.
 - **[migrate-to-shoehorn](./skills/misc/migrate-to-shoehorn/SKILL.md)** — Migrate test files from `as` type assertions to `@total-typescript/shoehorn`.
 - **[scaffold-exercises](./skills/misc/scaffold-exercises/SKILL.md)** — Create exercise directory structures with sections, problems, solutions, and explainers.
